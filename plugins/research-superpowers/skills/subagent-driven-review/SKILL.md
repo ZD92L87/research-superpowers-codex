@@ -8,7 +8,24 @@ metadata:
 
 # Subagent-Driven Literature Review
 
-**Core principle:** a fresh subagent per batch + consolidation between batches = fast parallel screening with quality control.
+**Core principle:** a fresh subagent per batch + consolidation between batches = fast parallel screening with quality control. If subagents are unavailable, degrade to sequential processing rather than stalling.
+
+## Environment Degradation (Fallback)
+
+Before spawning subagents, verify the channel works. Degrade to sequential processing if any of these occurs:
+
+- The spawn call fails, or a spawned agent reports it received no task (e.g., "no task payload").
+- A spawned agent hangs without output and cannot be interrupted.
+- Two consecutive spawn attempts fail to produce usable results.
+
+Degraded mode still completes the review, just slower:
+
+- **Screening:** process papers sequentially in batches — fetch abstracts, score with the rubric, write `papers-reviewed.json` after each batch; keep 500ms delays between PubMed calls.
+- **Deep dives:** process papers one at a time, appending findings to `SUMMARY.md` as you go.
+- **Citation exploration:** run forward and backward traversal in the main agent, one direction at a time.
+- The main agent remains the single writer of `papers-reviewed.json` and `SUMMARY.md` in both modes.
+
+Report the degradation to the user: "Subagent channel unavailable — falling back to sequential screening."
 
 ## When to Use
 
@@ -18,7 +35,7 @@ metadata:
 - **Citation exploration:** following citation networks recursively
 - **Context management:** main context is getting full
 
-**Do NOT use when:** small searches (<20 papers), real-time visibility into every paper is required, papers need cross-comparison during screening, or the task is simple.
+**Do NOT use when:** small searches (<20 papers), real-time visibility into every paper is required, papers need cross-comparison during screening, the task is simple, or the subagent channel is known to be broken (see Environment Degradation).
 
 ## Use Cases
 
@@ -89,6 +106,7 @@ For each seed paper, spawn two subagents in parallel — one for forward citatio
 ## Common Mistakes
 
 - Spawning subagents sequentially when parallel is possible.
+- Continuing to spawn after repeated failures — degrade to sequential after 2 failed attempts.
 - Subagents updating tracking files directly — causes conflicts.
 - Inconsistent scoring — provide the full rubric in every prompt.
 - No quality review of consolidated results.
@@ -109,7 +127,7 @@ For each seed paper, spawn two subagents in parallel — one for forward citatio
 Literature review task?
 ├─ <20 papers → screen manually (no subagents)
 ├─ 20-50 papers → subagents only if time-sensitive (2-3 batches)
-└─ 50+ papers → parallel subagents for screening; batched subagents for deep dive; parallel per-seed subagents for citations
+└─ 50+ papers → parallel subagents if the channel works; otherwise sequential batches (see Environment Degradation)
 ```
 
 ## Stopping Criteria for Citation Exploration

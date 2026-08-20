@@ -1,8 +1,9 @@
 {
   "name": "research-superpowers",
   "description": "Systematic literature searching and review toolkit for Codex. Search PubMed, screen papers, extract data, traverse citations, and synthesize findings from scientific literature.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "kthorn"
   }
 }
+

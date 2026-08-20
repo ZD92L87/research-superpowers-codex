@@ -1,44 +1,58 @@
 ---
 name: research-superpowers
-description: Systematic literature search and review in Codex. Routes literature requests to the right workflow — searching PubMed, screening and scoring papers, extracting data, traversing citations, checking ChEMBL, finding open-access papers, or cleaning up research sessions.
+description: Systematic literature search & review in Codex. Routes "find papers", "literature review", "what is known about", PubMed, citation, and open-access requests to the matching research-superpowers skill.
 metadata:
-  tags: [literature, papers, pubmed, citations, research]
+  tags: [literature, papers, pubmed, citations]
   related_skills: [getting-started, answering-research-questions, searching-literature, evaluating-paper-relevance, building-screening-rubrics, checking-chembl, finding-open-access-papers, traversing-citations, subagent-driven-review, cleaning-up-research-sessions]
 ---
 
 # Research Superpowers for Codex
 
-This is the root entry for the Research Superpowers skill set: systematic workflows for **literature searching and review** — finding papers, screening them for relevance, extracting specific data, traversing citation networks, and synthesizing findings.
+Literature search & review. Route to the narrowest matching skill under `skills/`; announce the chosen skill before reading it.
 
-Use the narrowest matching skill:
+## Routing
 
-- Any literature research question, from query to synthesized findings:
-  read `skills/answering-research-questions/SKILL.md`.
-- New to the skill set, or unsure which workflow applies:
-  read `skills/getting-started/SKILL.md`.
-- Searching PubMed / finding candidate papers:
-  read `skills/searching-literature/SKILL.md`.
-- Scoring papers and extracting data from promising ones:
-  read `skills/evaluating-paper-relevance/SKILL.md`.
-- Defining and validating relevance criteria before screening 50+ papers:
-  read `skills/building-screening-rubrics/SKILL.md`.
-- Checking if a medicinal chemistry paper has curated SAR data:
-  read `skills/checking-chembl/SKILL.md`.
-- Finding free versions of paywalled papers:
-  read `skills/finding-open-access-papers/SKILL.md`.
-- Following references and citing papers:
-  read `skills/traversing-citations/SKILL.md`.
-- Parallel screening of large paper sets with subagents:
-  read `skills/subagent-driven-review/SKILL.md`.
-- Tidying a completed research session:
-  read `skills/cleaning-up-research-sessions/SKILL.md`.
+| 请求类型 | 路由到 |
+|---|---|
+| "Find papers on X with IC50/data"; full multi-step review | `answering-research-questions` |
+| Unsure / new to the workflow | `getting-started` |
+| "Search PubMed for X" / build a paper list | `searching-literature` |
+| "Does this paper contain data/method?" / screen & extract | `evaluating-paper-relevance` |
+| Define relevance criteria before screening 50+ | `building-screening-rubrics` |
+| "Is this med-chem paper in ChEMBL?" | `checking-chembl` |
+| Paywalled full text → free version | `finding-open-access-papers` |
+| "Which papers cite DOI X?" / related work | `traversing-citations` |
+| 50+ papers, parallel screening | `subagent-driven-review` |
+| "Clean up the research folder" | `cleaning-up-research-sessions` |
+
+## Checkpoints
+
+- 🔴 CHECKPOINT — before starting a research session, screening 50+ papers, or traversing citations: propose the session folder (`research-sessions/YYYY-MM-DD-topic/`) and confirm with the user.
+- 🔴 CHECKPOINT — every ~50 papers: stop, report progress, ask whether to continue.
+
+## Failure Handling
+
+Never skip a failure silently.
+
+- No skill matches → read `getting-started`; still unclear → ask the user.
+- Multiple skills apply → `answering-research-questions`.
+- API rate-limited (PubMed 429) → wait 5 s, double the delay; 3 failures → tell the user, fall back to web search.
+- Empty / too many results → broaden / narrow per `searching-literature`.
+- Paywalled paper → MUST run `finding-open-access-papers` before giving up.
+
+## Don'ts
+
+- Do NOT skip Unpaywall when full text is paywalled.
+- Do NOT create custom tracking files — only `papers-reviewed.json`, `SUMMARY.md`, `citations/citation-graph.json`.
+- Do NOT skip papers silently — every screened paper enters `papers-reviewed.json` regardless of score.
+- Do NOT proceed past a 🔴 CHECKPOINT without user confirmation.
+- Do NOT use these skills for experimental data analysis or study design — decline and redirect.
+- Do NOT silently resume an existing research session — confirm with the user first.
 
 ## Core Principles
 
-- **Precision over breadth** — find papers with the specific data the user needs, not just topically related papers.
-- **Track everything** — maintain a research session folder with `papers-reviewed.json` (deduplication, keyed by DOI with PMID fallback), `SUMMARY.md`, and `citations/citation-graph.json`.
-- **Check in regularly** — report progress every few papers, checkpoint with the user every ~50 papers.
-- **Reproducible** — save queries, rubrics, and methodology with each research session.
-- **Scope** — these skills find and review published literature; they do not analyze experimental data or design experiments.
+- **Precision over breadth** — find papers with the specific data needed.
+- **Track everything** — `papers-reviewed.json` (DOI key, PMID fallback), `SUMMARY.md`, `citation-graph.json`.
+- **Reproducible** — save queries, rubrics, and methodology with each session.
 
-All research workflows share the same session folder structure under `research-sessions/YYYY-MM-DD-brief-description/`.
+

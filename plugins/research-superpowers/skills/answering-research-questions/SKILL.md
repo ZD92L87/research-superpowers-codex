@@ -25,7 +25,11 @@ Ask clarifying questions when needed, including: "What email address should I us
 
 ## Phase 2: Initialize the Research Session
 
-Propose and create a folder: `research-sessions/YYYY-MM-DD-brief-description/` (e.g., `research-sessions/2025-10-11-btk-inhibitor-selectivity/`) with `papers/` and `citations/` subdirectories.
+🔴 CHECKPOINT — present the proposed folder name and structure to the user; WAIT for confirmation before creating files or starting the search.
+
+🔴 CHECKPOINT — if a session folder for the same query already exists, show the user its state and ask: continue it, start fresh, or review existing results only. Never auto-continue an existing session.
+
+Propose and create the folder `research-sessions/YYYY-MM-DD-brief-description/` (e.g., `research-sessions/2025-10-11-btk-inhibitor-selectivity/`) with `papers/` and `citations/` subdirectories.
 
 Initialize these files:
 
@@ -118,7 +122,7 @@ When stopping:
 
 Track these steps with the plan tool:
 - [ ] Parse user query (keywords, data types, constraints)
-- [ ] Propose and create research folder
+- [ ] 🔴 Confirm research folder with user before creating
 - [ ] Initialize tracking files
 - [ ] Search PubMed with `searching-literature`
 - [ ] Evaluate each paper with `evaluating-paper-relevance`
@@ -150,3 +154,5 @@ Track these steps with the plan tool:
 - User reviews `SUMMARY.md` and `relevant-papers.json`.
 - Optionally run `cleaning-up-research-sessions`.
 - May request deeper dives, follow-up searches, or archiving.
+
+

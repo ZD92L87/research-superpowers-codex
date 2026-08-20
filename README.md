@@ -6,6 +6,20 @@ No Claude Code and no Anthropic account are required — this version runs nativ
 
 > This is a Codex-native adaptation of the [Research Superpowers](https://github.com/kthorn/research-superpower) plugin for Claude Code, originally created by [kthorn](https://github.com/kthorn). It is distributed under the same MIT license.
 
+## What's new in v1.1.0
+
+v1.1.0 is a robustness pass over the skill set (optimized with the Darwin skill 9-dimension rubric):
+
+- **Explicit failure handling** — the root skill now encodes if-then fallbacks for common failures: no skill match, multi-skill requests, API rate limits, empty or overflowing results, and paywalled papers.
+- **Explicit 🔴 checkpoints** — the workflow stops and asks for confirmation before starting a research session (folder creation), before screening 50+ papers, and every ~50 papers.
+- **Existing-session guard** — if a research session folder for the same query already exists, the agent presents its state and asks the user to continue, start fresh, or review existing results only, instead of silently resuming it.
+- **Actionable routing** — the root router is now a table with example queries (e.g., "Which papers cite DOI X?" → citation traversal), plus an explicit announce-then-read rule.
+- **Anti-pattern list** — the root skill now lists explicit don'ts: never skip Unpaywall, never create custom tracking files, never skip papers silently, never bypass checkpoints.
+- **Subagent degradation fallback** — `subagent-driven-review` detects a broken subagent channel (failed spawns, hung agents) and automatically degrades to sequential screening instead of stalling.
+- **Trigger keywords** — frontmatter descriptions include concrete trigger phrases for better skill discovery.
+
+Installation instructions and the skill structure are unchanged from v1.0.0.
+
 ## Why this fork exists
 
 The original project is a Claude Code plugin: it depends on the Claude Code CLI and an Anthropic account, and its skills are stored in a nested `skills/research/` layout that agent skill discovery does not pick up automatically. This fork adapts it for OpenAI Codex and fixes those issues:
