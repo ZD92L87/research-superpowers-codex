@@ -1,0 +1,11 @@
+# Research session outputs
+research-sessions/
+
+# Logs and local state
+*.log
+*.jsonl
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

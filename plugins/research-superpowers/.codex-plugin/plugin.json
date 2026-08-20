@@ -1,0 +1,42 @@
+{
+  "name": "research-superpowers",
+  "version": "1.0.0",
+  "description": "Systematic literature searching and review toolkit for Codex. Search PubMed, screen papers, extract data, traverse citations, and synthesize findings from scientific literature.",
+  "author": {
+    "name": "ZD92L87",
+    "url": "https://github.com/ZD92L87"
+  },
+  "homepage": "https://github.com/kthorn/research-superpower",
+  "repository": "https://github.com/ZD92L87/research-superpowers-codex",
+  "license": "MIT",
+  "keywords": [
+    "literature",
+    "pubmed",
+    "research",
+    "citations",
+    "chembl",
+    "unpaywall",
+    "semantic-scholar",
+    "systematic-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Research Superpowers",
+    "shortDescription": "Systematic literature search and review for Codex",
+    "longDescription": "Give Codex systematic workflows for literature searching and review: search PubMed, screen papers for relevance, extract specific data, check ChEMBL for curated SAR data, find open-access versions of paywalled papers, traverse citation networks, and synthesize findings into a trackable research session folder.",
+    "developerName": "ZD92L87",
+    "category": "Research",
+    "capabilities": [
+      "Literature search",
+      "Data extraction",
+      "Report generation"
+    ],
+    "defaultPrompt": [
+      "Find papers on BTK inhibitor selectivity with IC50 data",
+      "What is known about MmpL3 inhibitors for tuberculosis?",
+      "Review the literature on CRISPR gene editing in cardiomyocytes"
+    ],
+    "websiteURL": "https://github.com/ZD92L87/research-superpowers-codex",
+    "brandColor": "#0F766E"
+  }
+}
